@@ -1,0 +1,24 @@
+node_modules
+dist
+.env
+.claude/
+
+# Raw source photography (multi-GB, kept local). Web-ready copies live in public/products and public/covers.
+drive-download-*/
+Achari Mirchi/
+Ameer Achar/
+Chana Methi Kairi/
+Chatkara Aam/
+Chhunda/
+Garlic Balls/
+Gud Kairi/
+Hing Kairi/
+Indicandy/
+Item Bomb/
+Kadipatta Chutney/
+Kairi Methkut/
+Khatti Kairi/
+Mithila Aam/
+Mulgapodi Powder/
+Oorugai Kairi/
+Raai Vaara Mercha/
