@@ -9,7 +9,7 @@ import { InkFilter } from './components/Ornaments'
 createRoot(document.getElementById('root')).render(
   <StrictMode>
     <InkFilter />
-    <BrowserRouter>
+    <BrowserRouter basename={import.meta.env.BASE_URL.replace(/\/$/, '') || '/'}>
       <Routes>
         <Route path="/admin/*" element={<Admin />} />
         <Route path="*" element={<Storefront />} />

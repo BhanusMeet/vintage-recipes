@@ -92,6 +92,8 @@ function scene(c1, c2, glyph, label, w = 1200, h = 800) {
 
 export function resolveImg(src) {
   if (!src) return resolveImg('art:scene|#7C2D12|#B45309|spice|Vintage Recipes|1200x800')
+  // root-relative files (e.g. /products/x.webp) must respect the deploy base path
+  if (src.startsWith('/') && !src.startsWith('//')) return import.meta.env.BASE_URL.replace(/\/$/, '') + src
   if (!src.startsWith('art:')) return src
   if (cache.has(src)) return cache.get(src)
   const [type, ...a] = src.slice(4).split('|')

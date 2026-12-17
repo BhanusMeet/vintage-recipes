@@ -6,7 +6,9 @@
   "scripts": {
     "dev": "vite --port 5173",
     "build": "vite build",
-    "preview": "vite preview --port 4173"
+    "preview": "vite preview --port 4173",
+    "build:pages": "vite build && node -e \"require('fs').copyFileSync('dist/index.html','dist/404.html')\"",
+    "deploy": "cross-env VITE_BASE=/vintage-recipes/ npm run build:pages && gh-pages -d dist -t"
   },
   "dependencies": {
     "@react-three/drei": "^9.122.0",
@@ -20,6 +22,8 @@
   "devDependencies": {
     "@tailwindcss/vite": "^4.3.5",
     "@vitejs/plugin-react": "^4.7.0",
+    "cross-env": "^10.1.0",
+    "gh-pages": "^6.3.0",
     "tailwindcss": "^4.3.5",
     "vite": "^5.4.21"
   }
