@@ -47,7 +47,7 @@ export default function Footer() {
       </div></div>
       <div className="pb-8 text-center text-xs text-gold-soft/70">
         <p>© {new Date().getFullYear()} {s.brandName}. All rights reserved.</p>
-        <p className="mt-2 font-label text-[11px] uppercase tracking-[0.2em]">Designed &amp; Developed by <a href="https://instagram.com/buildwithmeet" target="_blank" rel="noopener noreferrer" className="font-bold text-gold-soft underline underline-offset-4 hover:text-cream">buildwithmeet</a></p>
+        <p className="mt-2 font-label text-[11px] uppercase tracking-[0.2em]">Designed &amp; Developed by <a href="https://www.instagram.com/buildwithmeett/" target="_blank" rel="noopener noreferrer" className="font-bold text-gold-soft underline underline-offset-4 hover:text-cream">buildwithmeet</a></p>
       </div>
       <Modal open={!!policy} onClose={() => setPolicy(null)} label="Policy">
         {policy && <div className="prose-vr p-8 pt-12 text-charcoal/85" dangerouslySetInnerHTML={{ __html: md(s.policies?.[policy] || '') }} />}

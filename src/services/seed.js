@@ -1,6 +1,6 @@
 // Default catalogue data. Edit freely — "Reset to Default Demo Data" in Admin restores this.
 // SEED_VERSION: bump to make browsers discard locally-saved demo data and load the new defaults.
-export const SEED_VERSION = 'catalogue-v3'
+export const SEED_VERSION = 'catalogue-v4'
 
 const scene = (c1, c2, glyph, label, size = '1200x800') => `art:scene|${c1}|${c2}|${glyph}|${label}|${size}`
 const img = (slug, view) => `/products/${slug}-${view}.webp`
@@ -79,15 +79,15 @@ export const seed = {
     },
   ],
   reels: [
-    { id: 'r1', title: 'Chhunda jar unboxing ✨', videoUrl: '', thumbnail: scene('#0f5742', '#c2410c', 'pickle', 'Unboxing', '720x1280'), instagramUrl: 'https://instagram.com/' },
-    { id: 'r2', title: 'The Waffle Cut crunch test', videoUrl: '', thumbnail: scene('#713f12', '#b9823a', 'snack', 'Crunch', '720x1280'), instagramUrl: 'https://instagram.com/' },
-    { id: 'r3', title: 'Bubble Bands, bowl ready', videoUrl: '', thumbnail: '/covers/reel-bubble.jpg', instagramUrl: 'https://instagram.com/' },
-    { id: 'r4', title: 'Achari Mirchi, the tadka way', videoUrl: '', thumbnail: scene('#1f7a55', '#5f7a5c', 'masala', 'Tadka', '720x1280'), instagramUrl: 'https://instagram.com/' },
+    { id: 'r1', title: 'Chhunda jar unboxing ✨', videoUrl: '', thumbnail: scene('#0f5742', '#c2410c', 'pickle', 'Unboxing', '720x1280'), instagramUrl: 'https://www.instagram.com/vintage_recipes_/' },
+    { id: 'r2', title: 'The Waffle Cut crunch test', videoUrl: '', thumbnail: scene('#713f12', '#b9823a', 'snack', 'Crunch', '720x1280'), instagramUrl: 'https://www.instagram.com/vintage_recipes_/' },
+    { id: 'r3', title: 'Bubble Bands, bowl ready', videoUrl: '', thumbnail: '/covers/reel-bubble.jpg', instagramUrl: 'https://www.instagram.com/vintage_recipes_/' },
+    { id: 'r4', title: 'Achari Mirchi, the tadka way', videoUrl: '', thumbnail: scene('#1f7a55', '#5f7a5c', 'masala', 'Tadka', '720x1280'), instagramUrl: 'https://www.instagram.com/vintage_recipes_/' },
   ],
   settings: {
     brandName: 'Vintage Recipes',
     heroMode: 'product',
-    instagram: 'https://instagram.com/',
+    instagram: 'https://www.instagram.com/vintage_recipes_/',
     facebook: 'https://facebook.com/',
     whatsapp: '919999999999',
     whatsappTemplate: 'Hi Vintage Recipes! I’d like to order *{product}* ({weight}) priced at ₹{price}.',

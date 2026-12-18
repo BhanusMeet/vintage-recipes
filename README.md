@@ -14,4 +14,4 @@ npm run build    # static output in dist/ (Cloudflare Pages / Vercel ready)
 - **Product photos:** web-ready WebP in `public/products` and `public/covers`. Raw multi-GB source photography is intentionally not committed.
 - **Amazon button:** uses a product's `amazonLink`, otherwise an Amazon search for the product; can be hidden per product in the admin.
 
-Designed & Developed by [buildwithmeet](https://instagram.com/buildwithmeet)
+Designed & Developed by [buildwithmeet](https://www.instagram.com/buildwithmeett/)
