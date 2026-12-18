@@ -1,50 +1,35 @@
-import { useState } from 'react'
 import { useData } from '../../services/dataService'
 import { resolveImg } from '../../lib/art'
 import { Reveal, Em } from '../ui'
 import { CountUp } from '../Scroll'
-import { Mandala, Seal, Stamp, Watermarks } from '../Ornaments'
 
 export default function Story() {
   const s = useData('settings')
   const products = useData('products')
-  const [pos, setPos] = useState(50)
-  const first = products[0]
-  const after = resolveImg(first?.frontImage || 'art:pack|pickle|#0f5742|Mango Pickle|400g|front')
-  const before = resolveImg(`art:pack|pickle|#000|${first?.name || 'Chhunda'}|${first?.weight || '200g'}|old`)
+  const duo = [products.find((p) => p.category === 'c-pickles') || products[0], products.find((p) => p.category === 'c-chips') || products[1]].filter(Boolean)
   return (
-    <section id="story" className="relative scroll-mt-20 overflow-clip bg-charcoal py-24 text-cream jaali-gold">
-      <Watermarks tone="text-gold-soft/15" items={[{ k: 'sil', cls: 'left-[45%] bottom-6 h-24 w-40 hidden lg:block' }, { k: 'anise', cls: 'right-[6%] top-10 h-20 w-20 rotate-12' }]} />
-      <Mandala className="pointer-events-none absolute -left-48 -top-32 h-[560px] w-[560px] text-gold-soft/20" spin={200} />
-      <Mandala className="pointer-events-none absolute -bottom-52 -right-40 h-[620px] w-[620px] text-gold-soft/20" spin={240} />
-      <div className="relative mx-auto grid max-w-7xl items-center gap-14 px-5 md:px-8 lg:grid-cols-2">
-        <Reveal x={-50} y={0}>
-          <p className="font-deva mb-1 text-3xl text-gold-soft">हमारी विरासत</p>
-          <p className="eyebrow !text-gold-soft mb-4">Packaging evolution</p>
-          <h2 className="text-5xl font-semibold leading-[1.02] md:text-6xl [&_em]:!text-gold-soft"><Em text={s.storyHeading} /></h2>
-          <p className="font-hand mt-4 -rotate-1 text-3xl text-gold-soft">Nani’s Secret Note: “A good pickle is patience, salt and sunshine.”</p>
-          <p className="mt-6 max-w-lg text-lg leading-relaxed text-cream/80">{s.storyBody}</p>
-          <dl className="mt-10 grid grid-cols-3 gap-6 border-t border-cream/15 pt-8">
-            {[[<CountUp key="a" from={1900} to={1962} />, 'Recipes first written'], [<CountUp key="b" to={100} suffix="%" />, 'Small-batch made'], [<CountUp key="c" to={0} />, 'Artificial preservatives']].map(([a, b], k) => (
-              <div key={k}><dt className="font-display text-4xl text-gold-soft">{a}</dt><dd className="mt-1 font-label text-[10px] uppercase tracking-[0.18em] text-cream/60">{b}</dd></div>
+    <section id="story" className="relative scroll-mt-20 overflow-clip bg-charcoal py-28 text-cream">
+      <div className="relative mx-auto grid max-w-7xl items-center gap-16 px-5 md:px-10 lg:grid-cols-2">
+        <Reveal x={-40} y={0}>
+          <p className="eyebrow !text-gold-soft mb-6">Our story</p>
+          <h2 className="max-w-lg text-5xl font-medium leading-[1.02] md:text-7xl"><Em text={s.storyHeading} /></h2>
+          <p className="mt-8 max-w-md text-[1.05rem] leading-[1.85] text-cream/75">{s.storyBody}</p>
+          <dl className="mt-14 grid max-w-md grid-cols-3 gap-6 border-t border-cream/15 pt-8">
+            {[[<CountUp key="a" from={1900} to={1962} />, 'Recipes first written'], [<CountUp key="b" to={100} suffix="%" />, 'Made in small batches'], [<CountUp key="c" to={0} />, 'Artificial preservatives']].map(([a, b], k) => (
+              <div key={k}><dt className="font-serif text-5xl font-medium text-gold-soft">{a}</dt><dd className="mt-2 text-xs leading-snug text-cream/60">{b}</dd></div>
             ))}
           </dl>
         </Reveal>
-        <Reveal x={50} y={0} delay={0.15} className="relative">
-          <div className="frame frame-dark relative mx-auto aspect-[4/5] max-w-md overflow-hidden p-2 shadow-2xl select-none"><div className="relative h-full w-full overflow-hidden">
-            <img src={after} alt="New Vintage Recipes packaging" className="absolute inset-0 h-full w-full object-cover" draggable="false" />
-            <div className="absolute inset-0" style={{ clipPath: `inset(0 ${100 - pos}% 0 0)` }}>
-              <img src={before} alt="Previous packaging" className="h-full w-full object-cover" draggable="false" />
+        <Reveal x={40} y={0} delay={0.12}>
+          <div className="relative mx-auto aspect-[4/5] max-w-md overflow-hidden border border-cream/15 bg-[radial-gradient(ellipse_at_50%_30%,#f7f3e8,#ddd5bf)]">
+            <div className="absolute inset-x-0 bottom-[14%] flex items-end justify-center gap-[-4%] px-6">
+              {duo.map((p, k) => (
+                <img key={p.id} src={resolveImg(p.frontImage)} alt={p.name} loading="lazy" className={`object-contain drop-shadow-[0_22px_18px_rgba(22,32,27,.38)] ${k === 0 ? 'z-10 -mr-6 h-[62%] w-[58%]' : 'h-[54%] w-[52%]'}`} />
+              ))}
             </div>
-            <div className="pointer-events-none absolute inset-y-0 w-0.5 bg-gold-soft" style={{ left: `${pos}%` }}>
-              <span className="absolute top-1/2 -ml-4 grid h-8 w-8 -translate-y-1/2 place-items-center rounded-full bg-gold-soft text-xs text-charcoal shadow">↔</span>
-            </div>
-            <span className="absolute left-3 top-3 bg-black/60 px-3 py-1 font-label text-[10px] tracking-[0.25em]">THEN</span>
-            <span className="absolute right-3 top-3 bg-maroon px-3 py-1 font-label text-[10px] tracking-[0.25em]">NOW</span>
-            <input type="range" min="0" max="100" value={pos} onChange={(e) => setPos(+e.target.value)} aria-label="Compare old and new packaging" className="absolute inset-0 h-full w-full cursor-ew-resize opacity-0" />
-          </div></div>
-          <p className="mt-4 text-center text-xs uppercase tracking-[0.25em] text-cream/50">Drag to compare</p>
-          <Seal className="absolute -bottom-6 -left-4 hidden h-28 w-28 sm:grid" />
+            <div className="absolute inset-x-0 bottom-0 h-[14%] border-t border-charcoal/10 bg-cream/70" />
+            <p className="absolute inset-x-0 bottom-[4.5%] text-center font-label text-[11px] uppercase tracking-[0.22em] text-charcoal/70">Glass jars &amp; resealable pouches</p>
+          </div>
         </Reveal>
       </div>
     </section>

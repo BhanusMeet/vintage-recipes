@@ -2,23 +2,20 @@ import { useData } from '../../services/dataService'
 import { resolveImg } from '../../lib/art'
 import { md } from '../../lib/markdown'
 import { Reveal, SectionHead, Modal, Em } from '../ui'
-import { Watermarks, Stamp } from '../Ornaments'
 import { ParallaxImg } from '../Scroll'
-import { ClockIcon } from '../Icons'
 
-const fmt = (d) => { try { return new Date(d).toLocaleDateString('en-IN', { day: 'numeric', month: 'short', year: 'numeric' }) } catch { return d } }
+const fmt = (d) => { try { return new Date(d).toLocaleDateString('en-IN', { day: 'numeric', month: 'long', year: 'numeric' }) } catch { return d } }
 
 export function BlogReader({ blog, onClose }) {
   return (
     <Modal open={!!blog} onClose={onClose} wide label="Recipe">
       {blog && (
         <article>
-          <div className="relative h-56 md:h-80"><img src={resolveImg(blog.cover)} alt="" className="sepia-warm h-full w-full object-cover" /><div className="absolute inset-0 bg-gradient-to-t from-cream via-transparent" /></div>
-          <div className="mx-auto max-w-2xl px-6 pb-12 md:px-0">
-            <p className="eyebrow relative -mt-6">{fmt(blog.date)}</p>
-            <p className="font-hand relative mt-1 -rotate-1 text-2xl text-maroon">prep time: {blog.prepTime} — don’t rush it!</p>
-            <h2 className="mt-3 text-4xl font-semibold leading-tight md:text-5xl"><Em text={blog.title} /></h2>
-            <div className="prose-vr mt-8 text-charcoal/85" dangerouslySetInnerHTML={{ __html: md(blog.content) }} />
+          <div className="relative h-56 md:h-96"><img src={resolveImg(blog.cover)} alt="" className="h-full w-full object-cover" /></div>
+          <div className="mx-auto max-w-2xl px-6 pb-14 pt-10 md:px-0">
+            <p className="eyebrow">{fmt(blog.date)} — Prep {blog.prepTime}</p>
+            <h2 className="mt-4 text-4xl font-medium leading-tight md:text-6xl"><Em text={blog.title} /></h2>
+            <div className="prose-vr mt-10 text-charcoal/85" dangerouslySetInnerHTML={{ __html: md(blog.content) }} />
           </div>
         </article>
       )}
@@ -29,28 +26,19 @@ export function BlogReader({ blog, onClose }) {
 export default function Blogs({ onOpen }) {
   const blogs = useData('blogs')
   const sorted = [...blogs].sort((x, y) => (y.date || '').localeCompare(x.date || ''))
-  const tilt = ['-rotate-[1.2deg]', 'rotate-[0.8deg]', '-rotate-[0.6deg]']
   return (
-    <section id="recipes" className="relative scroll-mt-20 overflow-clip">
-      <Watermarks items={[{ k: 'curry', cls: 'left-[1%] top-24 h-32 w-24 -rotate-12 hidden lg:block' }, { k: 'anise', cls: 'right-[2%] bottom-10 h-24 w-24 rotate-12' }]} />
-      <div className="relative mx-auto max-w-7xl px-5 py-24 md:px-8">
-        <SectionHead eyebrow="From the family recipe book" deva="रसोई की कहानियाँ" title="Cooked with Vintage *Recipes*" intro="Home-kitchen favourites, copied out in Nani’s handwriting — made easy with our pickles, masalas and gravies." />
-        <div className="grid gap-9 md:grid-cols-3">
+    <section id="recipes" className="relative scroll-mt-20">
+      <div className="mx-auto max-w-7xl px-5 py-28 md:px-10">
+        <SectionHead eyebrow="From the kitchen" title="Cooked with *Vintage Recipes*" intro="Everyday dishes that make the most of a good pickle, a crisp chip or a spoon of chutney." />
+        <div className="grid gap-x-8 gap-y-14 md:grid-cols-3">
           {sorted.map((b, i) => (
-            <Reveal key={b.id} delay={i * 0.08}>
-              <button onClick={() => onOpen(b)} className={`group relative block w-full text-left transition duration-300 hover:rotate-0 hover:-translate-y-1 ${tilt[i % 3]}`}>
-                <span className="absolute -top-3 left-1/2 z-10 h-6 w-20 -translate-x-1/2 -rotate-2 bg-gold-soft/45 backdrop-blur-[1px]" aria-hidden="true" />
-                <div className="paper-card torn ruled relative border-x border-t border-gold-soft/50 px-5 pb-10 pt-6 shadow-[0_14px_24px_-14px_rgba(17,39,31,.6)]">
-                  <span className="absolute inset-y-0 left-9 w-px bg-maroon/35" aria-hidden="true" />
-                  <div className="relative ml-7">
-                    <div className="mb-3 flex items-center justify-between font-label text-[9px] uppercase tracking-[0.22em] text-maroon"><span>Recipe Card · No. {String(i + 1).padStart(2, '0')}</span><span>{fmt(b.date)}</span></div>
-                    <div className="border border-gold-soft/70 bg-cream p-1"><div className="relative aspect-[4/3] overflow-hidden"><ParallaxImg src={resolveImg(b.cover)} amount={18} wrapperClass="sepia-warm transition-transform duration-700 group-hover:scale-105" /></div></div>
-                    <h3 className="mt-4 text-[1.9rem] font-semibold leading-[1.08] group-hover:text-maroon"><Em text={b.title} /></h3>
-                    <p className="mt-2 line-clamp-2 text-[15px] leading-[28px] text-charcoal/80">{b.excerpt}</p>
-                    <p className="font-hand mt-2 flex items-center gap-1.5 text-2xl leading-none text-maroon"><ClockIcon size={16} /> prep: {b.prepTime} <span className="text-gold">✓</span></p>
-                  </div>
-                  <Stamp tone="red" flip className="absolute -right-1 top-14 !text-[0.55rem]">Tried &amp; Tested</Stamp>
-                </div>
+            <Reveal key={b.id} delay={i * 0.1}>
+              <button onClick={() => onOpen(b)} className="group block w-full text-left">
+                <div className="relative aspect-[4/5] overflow-hidden bg-sand"><ParallaxImg src={resolveImg(b.cover)} amount={20} wrapperClass="transition-transform duration-[1200ms] group-hover:scale-105" /></div>
+                <p className="mt-6 font-label text-[11px] uppercase tracking-[0.2em] text-charcoal/55">{fmt(b.date)} — {b.prepTime}</p>
+                <h3 className="mt-3 text-[2rem] font-medium leading-[1.05] transition-colors group-hover:text-maroon"><Em text={b.title} /></h3>
+                <p className="mt-3 line-clamp-2 text-[15px] leading-relaxed text-charcoal/65">{b.excerpt}</p>
+                <span className="mt-5 inline-block border-b border-charcoal pb-1 font-label text-[11px] font-medium uppercase tracking-[0.2em]">Read the recipe</span>
               </button>
             </Reveal>
           ))}

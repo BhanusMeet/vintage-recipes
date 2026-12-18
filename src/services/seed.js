@@ -1,6 +1,6 @@
 // Default catalogue data. Edit freely — "Reset to Default Demo Data" in Admin restores this.
 // SEED_VERSION: bump to make browsers discard locally-saved demo data and load the new defaults.
-export const SEED_VERSION = 'catalogue-v4'
+export const SEED_VERSION = 'catalogue-v5'
 
 const scene = (c1, c2, glyph, label, size = '1200x800') => `art:scene|${c1}|${c2}|${glyph}|${label}|${size}`
 const img = (slug, view) => `/products/${slug}-${view}.webp`
@@ -26,13 +26,13 @@ export const seed = {
     ],
     link: '#shop',
     linkText: 'Shop now',
-    bgColor: '#0f5742',
-    textColor: '#F4ECD8',
+    bgColor: '#0f3d2e',
+    textColor: '#f4f0e6',
   },
   slides: [
-    { id: 's1', title: 'New Look, Same Heritage Taste', subtitle: 'Recipes handed down since 1962 — now in packaging worthy of the pantry.', ctaText: 'Shop the Range', ctaLink: '#shop', image: scene('#0f5742', '#b9823a', 'pickle', 'Est. 1962') },
-    { id: 's2', title: 'Authentic Pickles, Slow-Aged', subtitle: 'Chhunda, Hing Kairi, Achari Mirchi and more — cured the traditional way and packed in glass.', ctaText: 'Explore Pickles', ctaLink: '#categories', image: scene('#0a3d2e', '#9a3412', 'mango', 'Authentic Achaar') },
-    { id: 's3', title: 'Crisp Chips, Heirloom Crunch', subtitle: 'Classic Crunch, Waffle Cut and Bubble Bands — fried in small batches for the perfect chai-time bite.', ctaText: 'Discover Chips', ctaLink: '#categories', image: scene('#78350f', '#b9823a', 'snack', 'Chai time') },
+    { id: 's1', title: 'New Look, Same Heritage Taste', subtitle: 'Recipes handed down since 1962 — now in packaging worthy of the pantry.', ctaText: 'Shop the Range', ctaLink: '#shop', image: scene('#0f3d2e', '#8f7035', 'pickle', 'Est. 1962') },
+    { id: 's2', title: 'Authentic Pickles, Slow-Aged', subtitle: 'Chhunda, Hing Kairi, Achari Mirchi and more — cured the traditional way and packed in glass.', ctaText: 'Explore Pickles', ctaLink: '#categories', image: scene('#0a2b20', '#9a3412', 'mango', 'Authentic Achaar') },
+    { id: 's3', title: 'Crisp Chips, Heirloom Crunch', subtitle: 'Classic Crunch, Waffle Cut and Bubble Bands — fried in small batches for the perfect chai-time bite.', ctaText: 'Discover Chips', ctaLink: '#categories', image: scene('#78350f', '#8f7035', 'snack', 'Chai time') },
   ],
   categories: [
     { id: 'c-pickles', name: 'Authentic Pickles', tagline: 'Sun-cured & slow-aged', image: '/covers/cat-pickles.jpg' },
@@ -79,10 +79,10 @@ export const seed = {
     },
   ],
   reels: [
-    { id: 'r1', title: 'Chhunda jar unboxing ✨', videoUrl: '', thumbnail: scene('#0f5742', '#c2410c', 'pickle', 'Unboxing', '720x1280'), instagramUrl: 'https://www.instagram.com/vintage_recipes_/' },
-    { id: 'r2', title: 'The Waffle Cut crunch test', videoUrl: '', thumbnail: scene('#713f12', '#b9823a', 'snack', 'Crunch', '720x1280'), instagramUrl: 'https://www.instagram.com/vintage_recipes_/' },
+    { id: 'r1', title: 'Chhunda jar unboxing ✨', videoUrl: '', thumbnail: scene('#0f3d2e', '#1d6b50', 'pickle', 'Unboxing', '720x1280'), instagramUrl: 'https://www.instagram.com/vintage_recipes_/' },
+    { id: 'r2', title: 'The Waffle Cut crunch test', videoUrl: '', thumbnail: scene('#3a3228', '#6f5a3a', 'snack', 'Crunch', '720x1280'), instagramUrl: 'https://www.instagram.com/vintage_recipes_/' },
     { id: 'r3', title: 'Bubble Bands, bowl ready', videoUrl: '', thumbnail: '/covers/reel-bubble.jpg', instagramUrl: 'https://www.instagram.com/vintage_recipes_/' },
-    { id: 'r4', title: 'Achari Mirchi, the tadka way', videoUrl: '', thumbnail: scene('#1f7a55', '#5f7a5c', 'masala', 'Tadka', '720x1280'), instagramUrl: 'https://www.instagram.com/vintage_recipes_/' },
+    { id: 'r4', title: 'Achari Mirchi, the tadka way', videoUrl: '', thumbnail: scene('#2c4a3a', '#4f6f5c', 'masala', 'Tadka', '720x1280'), instagramUrl: 'https://www.instagram.com/vintage_recipes_/' },
   ],
   settings: {
     brandName: 'Vintage Recipes',

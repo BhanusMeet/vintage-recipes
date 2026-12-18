@@ -16,12 +16,12 @@ export default function Announcement() {
   if (!a.enabled || hidden || !msgs.length) return null
   const msg = msgs[i % msgs.length]
   return (
-    <div style={{ background: a.bgColor, color: a.textColor }} className="relative z-[60] border-b border-gold-soft text-[12px] font-label uppercase tracking-[0.14em]">
-      <div className="mx-auto flex h-10 max-w-7xl items-center justify-center px-10 text-center">
+    <div style={{ background: a.bgColor, color: a.textColor }} className="relative z-[60] text-[12px] font-label tracking-[0.08em]">
+      <div className="mx-auto flex h-9 max-w-7xl items-center justify-center px-10 text-center">
         <AnimatePresence mode="wait">
           <motion.p key={msg} initial={{ opacity: 0, y: 8 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -8 }} transition={{ duration: 0.35 }} className="truncate">
             {msg}
-            {a.link && <a href={a.link} className="ml-2 underline underline-offset-4 font-medium">{a.linkText || 'Learn more'}</a>}
+            {a.link && <a href={a.link} className="ml-3 underline underline-offset-4">{a.linkText || 'Learn more'}</a>}
           </motion.p>
         </AnimatePresence>
       </div>
