@@ -4,6 +4,7 @@ import Navbar from '../components/store/Navbar'
 import Hero from '../components/store/Hero'
 import Categories from '../components/store/Categories'
 import Products, { QuickView } from '../components/store/Products'
+import Journey from '../components/store/Journey'
 import Story from '../components/store/Story'
 import Blogs, { BlogReader } from '../components/store/Blogs'
 import Reels from '../components/store/Reels'
@@ -27,6 +28,7 @@ export default function Storefront() {
         <Hero />
         <Categories active={category} onPick={setCategory} />
         <Products category={category} setCategory={setCategory} query={query} setQuery={setQuery} onOpen={setProduct} />
+        <Journey />
         <Story />
         <Blogs onOpen={setBlog} />
         <Reels />

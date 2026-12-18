@@ -104,7 +104,20 @@ export const Curry = ({ className = '' }) => (
     <path d="M40 40c-6-8-4-18 0-26 4 8 6 18 0 26z" />
   </svg>
 )
-const ART = { anise: StarAnise, cardamom: Cardamom, chilli: Chilli, sil: SilBatta, curry: Curry }
+export const Mango = ({ className = '' }) => (
+  <svg viewBox="0 0 100 100" className={className} {...S} aria-hidden="true">
+    <path d="M50 14c24 0 42 18 37 46-3 22-24 34-42 28C26 82 12 60 18 38 22 22 34 14 50 14z" fill="currentColor" fillOpacity=".14" />
+    <path d="M50 14c4-9 15-11 24-6-4 9-15 11-24 6z" fill="currentColor" fillOpacity=".3" /><path d="M50 14c-1-5 0-9 3-12" />
+    <path d="M30 40c4-9 12-14 20-15M26 56c2 8 8 14 16 17" opacity=".6" />
+  </svg>
+)
+export const Garlic = ({ className = '' }) => (
+  <svg viewBox="0 0 100 100" className={className} {...S} aria-hidden="true">
+    <path d="M50 22C44 34 24 40 24 62c0 14 12 22 26 22s26-8 26-22c0-22-20-28-26-40z" fill="currentColor" fillOpacity=".14" />
+    <path d="M50 22V8M50 24v58M38 36c-7 14-7 34 0 46M62 36c7 14 7 34 0 46" opacity=".7" /><path d="M42 84c2 6 14 6 16 0" />
+  </svg>
+)
+const ART = { anise: StarAnise, cardamom: Cardamom, chilli: Chilli, sil: SilBatta, curry: Curry, mango: Mango, garlic: Garlic }
 // Floating watermarks that drift at different speeds while the section scrolls past
 function Drift({ progress, amount, children, cls, tone }) {
   const y = useTransform(progress, [0, 1], [-amount, amount])

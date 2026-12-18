@@ -4,7 +4,7 @@ import { motion, AnimatePresence } from 'framer-motion'
 import Logo from '../Logo'
 import { SearchIcon, UserIcon, MenuIcon, XIcon } from '../Icons'
 
-const LINKS = [['Shop', '#shop'], ['Categories', '#categories'], ['Recipes', '#recipes'], ['Our Story', '#story'], ['Reels', '#reels']]
+const LINKS = [['Shop', '#shop'], ['Categories', '#categories'], ['Craft', '#craft'], ['Recipes', '#recipes'], ['Our Story', '#story'], ['Reels', '#reels']]
 
 export default function Navbar({ onSearch }) {
   const [scrolled, setScrolled] = useState(false)
