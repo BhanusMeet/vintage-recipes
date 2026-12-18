@@ -2,6 +2,7 @@ import { useData } from '../../services/dataService'
 import { resolveImg } from '../../lib/art'
 import { Reveal, SectionHead } from '../ui'
 import { Watermarks } from '../Ornaments'
+import { ParallaxImg } from '../Scroll'
 
 export default function Categories({ active, onPick }) {
   const cats = useData('categories')
@@ -17,7 +18,7 @@ export default function Categories({ active, onPick }) {
             <Reveal key={c.id} delay={i * 0.08} className="min-w-[70%] sm:min-w-[45%] md:min-w-0">
               <a href="#shop" onClick={() => onPick(on ? 'all' : c.id)} aria-pressed={on}
                 className={`group relative block aspect-[4/5] overflow-hidden arch-top border border-gold-soft p-1.5 bg-sand shadow-[0_10px_24px_-12px_rgba(17,39,31,.5)] ${on ? 'ring-2 ring-maroon' : ''}`}>
-                <div className="relative h-full w-full overflow-hidden arch-top"><img src={resolveImg(c.image)} alt="" loading="lazy" className="sepia-warm h-full w-full object-cover transition-transform duration-[900ms] ease-out group-hover:scale-110" />
+                <div className="relative h-full w-full overflow-hidden arch-top"><ParallaxImg src={resolveImg(c.image)} amount={26} wrapperClass="sepia-warm transition-transform duration-[900ms] ease-out group-hover:scale-110" />
                 <div className="absolute inset-0 bg-gradient-to-t from-charcoal/85 via-charcoal/10 to-transparent" />
                 <div className="absolute inset-x-0 bottom-0 p-5 text-center text-cream">
                   <p className="font-label text-[10px] uppercase tracking-[0.25em] text-gold-soft">{count} {count === 1 ? 'item' : 'items'}</p>

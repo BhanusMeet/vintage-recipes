@@ -3,6 +3,7 @@ import { resolveImg } from '../../lib/art'
 import { md } from '../../lib/markdown'
 import { Reveal, SectionHead, Modal, Em } from '../ui'
 import { Watermarks, Stamp } from '../Ornaments'
+import { ParallaxImg } from '../Scroll'
 import { ClockIcon } from '../Icons'
 
 const fmt = (d) => { try { return new Date(d).toLocaleDateString('en-IN', { day: 'numeric', month: 'short', year: 'numeric' }) } catch { return d } }
@@ -43,7 +44,7 @@ export default function Blogs({ onOpen }) {
                   <span className="absolute inset-y-0 left-9 w-px bg-maroon/35" aria-hidden="true" />
                   <div className="relative ml-7">
                     <div className="mb-3 flex items-center justify-between font-label text-[9px] uppercase tracking-[0.22em] text-maroon"><span>Recipe Card · No. {String(i + 1).padStart(2, '0')}</span><span>{fmt(b.date)}</span></div>
-                    <div className="border border-gold-soft/70 bg-cream p-1"><div className="aspect-[4/3] overflow-hidden"><img src={resolveImg(b.cover)} alt="" loading="lazy" className="sepia-warm h-full w-full object-cover transition-transform duration-700 group-hover:scale-105" /></div></div>
+                    <div className="border border-gold-soft/70 bg-cream p-1"><div className="relative aspect-[4/3] overflow-hidden"><ParallaxImg src={resolveImg(b.cover)} amount={18} wrapperClass="sepia-warm transition-transform duration-700 group-hover:scale-105" /></div></div>
                     <h3 className="mt-4 text-[1.9rem] font-semibold leading-[1.08] group-hover:text-maroon"><Em text={b.title} /></h3>
                     <p className="mt-2 line-clamp-2 text-[15px] leading-[28px] text-charcoal/80">{b.excerpt}</p>
                     <p className="font-hand mt-2 flex items-center gap-1.5 text-2xl leading-none text-maroon"><ClockIcon size={16} /> prep: {b.prepTime} <span className="text-gold">✓</span></p>

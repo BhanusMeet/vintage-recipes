@@ -9,9 +9,9 @@ export function Em({ text = '' }) {
   return String(text).split(KEY).map((t, i) => (i % 2 ? <em key={i}>{t.replace(/\*/g, '')}</em> : t)).filter(Boolean)
 }
 
-export function Reveal({ children, delay = 0, y = 28, className = '' }) {
+export function Reveal({ children, delay = 0, y = 28, x = 0, className = '' }) {
   return (
-    <motion.div className={className} initial={{ opacity: 0, y }} whileInView={{ opacity: 1, y: 0 }}
+    <motion.div className={className} initial={{ opacity: 0, y, x }} whileInView={{ opacity: 1, y: 0, x: 0 }}
       viewport={{ once: true, margin: '-60px' }} transition={{ duration: 0.7, delay, ease: [0.22, 1, 0.36, 1] }}>
       {children}
     </motion.div>
@@ -20,13 +20,13 @@ export function Reveal({ children, delay = 0, y = 28, className = '' }) {
 
 export function SectionHead({ eyebrow, title, intro, deva, center = true }) {
   return (
-    <Reveal className={center ? 'text-center max-w-2xl mx-auto mb-12' : 'mb-10 max-w-2xl'}>
-      {deva && <p className="font-deva mb-1 text-2xl text-gold">{deva}</p>}
-      <p className="eyebrow mb-3">{eyebrow}</p>
-      <h2 className="text-4xl md:text-5xl font-semibold leading-[1.05]"><Em text={title} /></h2>
-      {center && <Divider className="mt-5" />}
-      {intro && <p className="mt-4 text-stone-600 leading-relaxed">{intro}</p>}
-    </Reveal>
+    <div className={center ? 'mx-auto mb-12 max-w-2xl text-center' : 'mb-10 max-w-2xl'}>
+      {deva && <Reveal y={14}><p className="font-deva mb-1 text-2xl text-gold">{deva}</p></Reveal>}
+      <Reveal y={14} delay={0.06}><p className="eyebrow mb-3">{eyebrow}</p></Reveal>
+      <Reveal y={36} delay={0.12}><h2 className="text-4xl font-semibold leading-[1.05] md:text-5xl"><Em text={title} /></h2></Reveal>
+      {center && <Reveal y={0} delay={0.2}><Divider className="mt-5" /></Reveal>}
+      {intro && <Reveal y={16} delay={0.28}><p className="mt-4 leading-relaxed text-charcoal/70">{intro}</p></Reveal>}
+    </div>
   )
 }
 

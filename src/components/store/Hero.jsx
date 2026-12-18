@@ -1,6 +1,6 @@
 import { lazy, Suspense, useEffect, useState, Component } from 'react'
-import { AnimatePresence, motion } from 'framer-motion'
-import { useMemo } from 'react'
+import { AnimatePresence, motion, useScroll, useTransform, useReducedMotion } from 'framer-motion'
+import { useMemo, useRef } from 'react'
 import { useData, whatsappLink, priceTag, amazonUrl } from '../../services/dataService'
 import { resolveImg } from '../../lib/art'
 import { ChevronL, ChevronR } from '../Icons'
@@ -29,6 +29,13 @@ export default function Hero() {
     const f = products.filter((p) => p.featured)
     return (f.length ? f : products.filter((p) => p.inStock)).slice(0, 6)
   }, [products])
+  const heroRef = useRef(null)
+  const reduce = useReducedMotion()
+  const { scrollYProgress } = useScroll({ target: heroRef, offset: ['start start', 'end start'] })
+  const textY = useTransform(scrollYProgress, [0, 1], reduce ? [0, 0] : [0, -90])
+  const textOpacity = useTransform(scrollYProgress, [0, 0.8], reduce ? [1, 1] : [1, 0.15])
+  const stageY = useTransform(scrollYProgress, [0, 1], reduce ? [0, 0] : [0, 70])
+  const stageScale = useTransform(scrollYProgress, [0, 1], reduce ? [1, 1] : [1, 0.9])
   const [i, setI] = useState(0)
   const [back, setBack] = useState(false)
   const [paused, setPaused] = useState(false)
@@ -56,7 +63,7 @@ export default function Hero() {
   }
   const fallback = <img src={resolveImg('art:pack|pickle|#0f5742|Mango Pickle|400g|front')} alt="Vintage Recipes mango pickle pouch" className="mx-auto h-full max-h-[460px] object-contain drop-shadow-2xl" />
   return (
-    <section id="top" className="relative overflow-clip parchment grain" onMouseEnter={() => setPaused(true)} onMouseLeave={() => setPaused(false)}>
+    <section id="top" ref={heroRef} className="relative overflow-clip parchment grain" onMouseEnter={() => setPaused(true)} onMouseLeave={() => setPaused(false)}>
       {!product && (
         <AnimatePresence mode="popLayout">
           <motion.div key={s.id} className="absolute inset-0" initial={{ opacity: 0 }} animate={{ opacity: 0.22 }} exit={{ opacity: 0 }} transition={{ duration: 1.2 }}>
@@ -68,7 +75,7 @@ export default function Hero() {
       <div className="absolute inset-0 bg-gradient-to-r from-cream via-cream/85 to-cream/30" />
       <Watermarks items={[{ k: 'anise', cls: 'left-[3%] top-[8%] h-24 w-24 rotate-12' }, { k: 'chilli', cls: 'left-[38%] bottom-[10%] h-16 w-32 -rotate-12 hidden lg:block' }, { k: 'sil', cls: 'left-[4%] bottom-[8%] h-24 w-40 hidden md:block' }, { k: 'cardamom', cls: 'right-[4%] bottom-[4%] h-14 w-24 rotate-6' }]} />
       <div className="relative mx-auto grid max-w-7xl items-center gap-4 px-5 pb-20 pt-10 md:px-8 lg:min-h-[640px] lg:grid-cols-[1.05fr_1fr] lg:pt-6">
-        <div className="min-h-[300px] py-8">
+        <motion.div style={{ y: textY, opacity: textOpacity }} className="min-h-[300px] py-8">
           <AnimatePresence mode="wait">
             <motion.div key={s.id} initial={{ opacity: 0, y: 24 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -16 }} transition={{ duration: 0.6, ease: [0.22, 1, 0.36, 1] }}>
               <p className="font-deva mb-1 text-3xl text-gold">पीढ़ियों का स्वाद</p>
@@ -100,9 +107,9 @@ export default function Hero() {
               <button aria-label="Next slide" onClick={() => { setBack(false); setI((x) => (x + 1) % n) }} className="grid h-9 w-9 place-items-center border border-gold-soft hover:bg-charcoal hover:text-cream"><ChevronR size={16} /></button>
             </div>
           )}
-        </div>
+        </motion.div>
         {product ? (
-          <div className="relative h-[600px] sm:h-[640px]"><HeroStage featured={featured} idx={idx} setIdx={setIdx} back={back} setBack={setBack} /></div>
+          <motion.div style={{ y: stageY, scale: stageScale }} className="relative h-[600px] sm:h-[640px]"><HeroStage featured={featured} idx={idx} setIdx={setIdx} back={back} setBack={setBack} /></motion.div>
         ) : (
         <div className="relative h-[430px] sm:h-[520px] lg:h-[600px]">
           <div className="absolute left-1/2 top-1/2 h-[78%] w-[78%] -translate-x-1/2 -translate-y-1/2 rounded-full bg-gradient-to-br from-gold-soft/40 to-maroon/20 blur-2xl" />

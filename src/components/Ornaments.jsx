@@ -1,3 +1,5 @@
+import { useRef } from 'react'
+import { motion, useScroll, useTransform, useReducedMotion } from 'framer-motion'
 // Old-India ornament kit: mandala, filigree divider, heritage seal, stamps, spice line-art watermarks.
 const BRASS = '#b9823a', HALDI = '#dda862', SINDOOR = '#0f5742'
 
@@ -28,7 +30,8 @@ export const Paisley = ({ className = '', fill = 'currentColor' }) => (
 export function Divider({ light = false, className = '' }) {
   const c = light ? HALDI : BRASS
   return (
-    <div className={`flex items-center justify-center ${className}`} aria-hidden="true">
+    <motion.div className={`flex items-center justify-center ${className}`} aria-hidden="true"
+      initial={{ clipPath: 'inset(0 50% 0 50%)', opacity: 0 }} whileInView={{ clipPath: 'inset(0 0% 0 0%)', opacity: 1 }} viewport={{ once: true, margin: '-40px' }} transition={{ duration: 1.1, ease: [0.22, 1, 0.36, 1] }}>
       <svg viewBox="0 0 420 36" className="h-8 w-[min(100%,420px)]" fill="none" stroke={c} strokeWidth="1.1" strokeLinecap="round">
         <path d="M6 18H150" /><path d="M270 18H414" />
         <path d="M150 18c-14 0-14-11-26-11-9 0-9 8-2 8M150 18c-14 0-14 11-26 11-9 0-9-8-2-8" />
@@ -39,7 +42,7 @@ export function Divider({ light = false, className = '' }) {
           <path d="M196 14c-6 0-9 3-9 6 4 0 8-2 9-6zM224 14c6 0 9 3 9 6-4 0-8-2-9-6z" opacity=".6" /><circle cx="6" cy="18" r="2" /><circle cx="414" cy="18" r="2" />
         </g>
       </svg>
-    </div>
+    </motion.div>
   )
 }
 
@@ -102,11 +105,19 @@ export const Curry = ({ className = '' }) => (
   </svg>
 )
 const ART = { anise: StarAnise, cardamom: Cardamom, chilli: Chilli, sil: SilBatta, curry: Curry }
-// Floating watermark; items = [{k, cls}] positioned via Tailwind classes
+// Floating watermarks that drift at different speeds while the section scrolls past
+function Drift({ progress, amount, children, cls, tone }) {
+  const y = useTransform(progress, [0, 1], [-amount, amount])
+  const r = useTransform(progress, [0, 1], [-amount / 5, amount / 5])
+  return <motion.div style={{ y, rotate: r }} className={`absolute ${tone} ${cls}`}>{children}</motion.div>
+}
 export function Watermarks({ items, tone = 'text-gold/25' }) {
+  const ref = useRef(null)
+  const reduce = useReducedMotion()
+  const { scrollYProgress } = useScroll({ target: ref, offset: ['start end', 'end start'] })
   return (
-    <div className="pointer-events-none absolute inset-0 overflow-hidden" aria-hidden="true">
-      {items.map(({ k, cls }, i) => { const A = ART[k]; return <A key={i} className={`absolute ${tone} ${cls}`} /> })}
+    <div ref={ref} className="pointer-events-none absolute inset-0 overflow-hidden" aria-hidden="true">
+      {items.map(({ k, cls }, i) => { const A = ART[k]; return <Drift key={i} progress={scrollYProgress} amount={reduce ? 0 : 30 + (i % 3) * 22} cls={cls} tone={tone}><A className="h-full w-full" /></Drift> })}
     </div>
   )
 }

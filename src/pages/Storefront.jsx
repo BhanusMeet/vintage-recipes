@@ -8,6 +8,7 @@ import Story from '../components/store/Story'
 import Blogs, { BlogReader } from '../components/store/Blogs'
 import Reels from '../components/store/Reels'
 import Footer from '../components/store/Footer'
+import { ScrollProgress, BackToTop } from '../components/Scroll'
 import SearchModal from '../components/store/SearchModal'
 
 export default function Storefront() {
@@ -19,6 +20,7 @@ export default function Storefront() {
   const pick = ({ type, item }) => (type === 'product' ? setProduct(item) : setBlog(item))
   return (
     <>
+      <ScrollProgress />
       <Announcement />
       <Navbar onSearch={() => setSearchOpen(true)} />
       <main>
@@ -30,6 +32,7 @@ export default function Storefront() {
         <Reels />
       </main>
       <Footer />
+      <BackToTop />
       <QuickView p={product} onClose={() => setProduct(null)} />
       <BlogReader blog={blog} onClose={() => setBlog(null)} />
       <SearchModal open={searchOpen} onClose={() => setSearchOpen(false)} onPick={pick} />
