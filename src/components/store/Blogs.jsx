@@ -39,7 +39,7 @@ export default function Blogs({ onOpen }) {
             <Reveal key={b.id} delay={i * 0.08}>
               <button onClick={() => onOpen(b)} className={`group relative block w-full text-left transition duration-300 hover:rotate-0 hover:-translate-y-1 ${tilt[i % 3]}`}>
                 <span className="absolute -top-3 left-1/2 z-10 h-6 w-20 -translate-x-1/2 -rotate-2 bg-gold-soft/45 backdrop-blur-[1px]" aria-hidden="true" />
-                <div className="paper-card torn ruled relative border-x border-t border-gold-soft/50 px-5 pb-10 pt-6 shadow-[0_14px_24px_-14px_rgba(44,26,18,.6)]">
+                <div className="paper-card torn ruled relative border-x border-t border-gold-soft/50 px-5 pb-10 pt-6 shadow-[0_14px_24px_-14px_rgba(17,39,31,.6)]">
                   <span className="absolute inset-y-0 left-9 w-px bg-maroon/35" aria-hidden="true" />
                   <div className="relative ml-7">
                     <div className="mb-3 flex items-center justify-between font-label text-[9px] uppercase tracking-[0.22em] text-maroon"><span>Recipe Card · No. {String(i + 1).padStart(2, '0')}</span><span>{fmt(b.date)}</span></div>

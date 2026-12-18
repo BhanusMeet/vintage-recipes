@@ -48,7 +48,7 @@ function pack(kind, color, name, weight, side) {
     <text x="200" y="250" text-anchor="middle" font-family="Georgia,serif" font-size="22" fill="#F5E6C8">INGREDIENTS</text>
     ${[0, 1, 2, 3, 4].map((i) => `<rect x="90" y="${280 + i * 22}" width="${220 - (i % 3) * 36}" height="6" rx="3" fill="#F5E6C8" opacity=".45"/>`).join('')}
     <rect x="130" y="440" width="140" height="60" rx="4" fill="#FAF7F2"/>
-    ${Array.from({ length: 28 }, (_, i) => `<rect x="${138 + i * 4.6}" y="448" width="${i % 3 ? 2 : 3.2}" height="44" fill="#1C1917"/>`).join('')}
+    ${Array.from({ length: 28 }, (_, i) => `<rect x="${138 + i * 4.6}" y="448" width="${i % 3 ? 2 : 3.2}" height="44" fill="#11271f"/>`).join('')}
     <text x="200" y="545" text-anchor="middle" font-family="Georgia,serif" font-size="14" fill="#F5E6C8" opacity=".8">Made in small batches · Since 1962</text>`
   const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 600">
   <defs>
@@ -61,11 +61,11 @@ function pack(kind, color, name, weight, side) {
   <path d="M82 70 Q200 52 318 70 L334 130 Q350 330 330 520 Q200 548 70 520 Q50 330 66 130 Z" fill="url(#p)"/>
   <path d="M82 70 Q200 52 318 70" stroke="#00000030" stroke-width="2" fill="none"/>
   <path d="M74 92 Q200 76 326 92" stroke="#ffffff55" stroke-width="2" fill="none" stroke-dasharray="3 5"/>
-  <rect x="100" y="150" width="200" height="${front ? 300 : 360}" rx="10" fill="none" stroke="#D9A441" stroke-width="1.5" opacity=".9"/>
+  <rect x="100" y="150" width="200" height="${front ? 300 : 360}" rx="10" fill="none" stroke="#dda862" stroke-width="1.5" opacity=".9"/>
   ${front ? `<circle cx="200" cy="205" r="34" fill="#FAF7F2" opacity=".95"/><text x="200" y="219" text-anchor="middle" font-size="38">${glyph}</text>
   <text x="200" y="266" text-anchor="middle" font-family="Georgia,serif" font-size="13" letter-spacing="5" fill="#F5E6C8">VINTAGE RECIPES</text>
   ${title}
-  <line x1="150" y1="${310 + lines.length * 42}" x2="250" y2="${310 + lines.length * 42}" stroke="#D9A441" stroke-width="1.5"/>
+  <line x1="150" y1="${310 + lines.length * 42}" x2="250" y2="${310 + lines.length * 42}" stroke="#dda862" stroke-width="1.5"/>
   <text x="200" y="${338 + lines.length * 42}" text-anchor="middle" font-family="Georgia,serif" font-size="15" letter-spacing="3" fill="#F5E6C8">AUTHENTIC · SMALL BATCH</text>
   <text x="200" y="430" text-anchor="middle" font-family="Georgia,serif" font-size="18" fill="#FAF7F2">NET ${esc(weight)}</text>` : backText}
   <path d="M120 70 Q150 300 128 520" stroke="#ffffff" stroke-opacity=".12" stroke-width="22" fill="none"/>
@@ -79,7 +79,7 @@ function scene(c1, c2, glyph, label, w = 1200, h = 800) {
     const x = (i * 197) % w, y = (i * 311) % h, r = 18 + ((i * 13) % 38)
     return `<circle cx="${x}" cy="${y}" r="${r}" fill="#fff" opacity="${0.04 + (i % 4) * 0.025}"/>`
   }).join('')
-  const rings = [1, 2, 3, 4].map((i) => `<circle cx="${w * 0.78}" cy="${h * 0.5}" r="${i * Math.min(w, h) * 0.17}" fill="none" stroke="#D9A441" stroke-opacity="${0.35 - i * 0.06}" stroke-width="1.5"/>`).join('')
+  const rings = [1, 2, 3, 4].map((i) => `<circle cx="${w * 0.78}" cy="${h * 0.5}" r="${i * Math.min(w, h) * 0.17}" fill="none" stroke="#dda862" stroke-opacity="${0.35 - i * 0.06}" stroke-width="1.5"/>`).join('')
   const big = Math.min(w, h) * 0.42
   const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${w} ${h}" preserveAspectRatio="xMidYMid slice">
   <defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="${c1}"/><stop offset="1" stop-color="${c2}"/></linearGradient></defs>
@@ -91,24 +91,24 @@ function scene(c1, c2, glyph, label, w = 1200, h = 800) {
 }
 
 export function resolveImg(src) {
-  if (!src) return resolveImg('art:scene|#7C2D12|#B45309|spice|Vintage Recipes|1200x800')
+  if (!src) return resolveImg('art:scene|#0f5742|#b9823a|spice|Vintage Recipes|1200x800')
   // root-relative files (e.g. /products/x.webp) must respect the deploy base path
   if (src.startsWith('/') && !src.startsWith('//')) return import.meta.env.BASE_URL.replace(/\/$/, '') + src
   if (!src.startsWith('art:')) return src
   if (cache.has(src)) return cache.get(src)
   const [type, ...a] = src.slice(4).split('|')
   let out = src
-  if (type === 'pack') out = pack(a[0], a[1] || '#7C2D12', a[2] || 'Vintage', a[3] || '200g', a[4])
+  if (type === 'pack') out = pack(a[0], a[1] || '#0f5742', a[2] || 'Vintage', a[3] || '200g', a[4])
   else if (type === 'scene') {
     const [w, h] = (a[4] || '1200x800').split('x').map(Number)
-    out = scene(a[0] || '#7C2D12', a[1] || '#B45309', a[2], a[3], w, h)
+    out = scene(a[0] || '#0f5742', a[1] || '#b9823a', a[2], a[3], w, h)
   }
   cache.set(src, out)
   return out
 }
 
 // Helper to draw the front label of the 3D jar to a canvas (used by Hero3D)
-export function drawJarLabel(canvas, { title = 'Mango Pickle', sub = 'Aam ka Achaar', accent = '#7C2D12', emoji = '🥭' } = {}) {
+export function drawJarLabel(canvas, { title = 'Mango Pickle', sub = 'Aam ka Achaar', accent = '#0f5742', emoji = '🥭' } = {}) {
   const ctx = canvas.getContext('2d')
   const { width: W, height: H } = canvas
   ctx.fillStyle = '#F1E6CC'; ctx.fillRect(0, 0, W, H)
@@ -116,7 +116,7 @@ export function drawJarLabel(canvas, { title = 'Mango Pickle', sub = 'Aam ka Ach
   for (let i = 0; i < 4000; i++) { ctx.fillStyle = `rgba(120,80,40,${Math.random() * 0.05})`; ctx.fillRect(Math.random() * W, Math.random() * H, 2, 2) }
   // repeated wrap: main label occupies the centre third, with a decorative band elsewhere
   ctx.fillStyle = accent; ctx.fillRect(0, 0, W, H * 0.12); ctx.fillRect(0, H * 0.88, W, H * 0.12)
-  ctx.strokeStyle = '#B8860B'; ctx.lineWidth = 3
+  ctx.strokeStyle = '#b9823a'; ctx.lineWidth = 3
   ctx.strokeRect(10, H * 0.12 + 14, W - 20, H * 0.76 - 28); ctx.lineWidth = 1; ctx.strokeRect(18, H * 0.12 + 22, W - 36, H * 0.76 - 44)
   const cx = W / 2
   ctx.textAlign = 'center'; ctx.fillStyle = accent
@@ -124,11 +124,11 @@ export function drawJarLabel(canvas, { title = 'Mango Pickle', sub = 'Aam ka Ach
   ctx.fillText('· VINTAGE RECIPES ·', cx, H * 0.27)
   ctx.beginPath(); ctx.arc(cx, H * 0.42, 52, 0, Math.PI * 2); ctx.fillStyle = accent; ctx.fill()
   ctx.font = '60px serif'; ctx.fillStyle = '#FAF7F2'; ctx.fillText(emoji, cx, H * 0.42 + 21)
-  ctx.fillStyle = '#1C1917'; ctx.font = 'italic 700 76px "Cormorant Garamond", Georgia, serif'
+  ctx.fillStyle = '#11271f'; ctx.font = 'italic 700 76px "Cormorant Garamond", Georgia, serif'
   ctx.fillText(title, cx, H * 0.62)
-  ctx.fillStyle = '#8a6508'; ctx.font = '500 32px "Cormorant Garamond", Georgia, serif'
+  ctx.fillStyle = '#8a5a1f'; ctx.font = '500 32px "Cormorant Garamond", Georgia, serif'
   ctx.fillText(sub, cx, H * 0.7)
-  ctx.fillStyle = '#1C1917'; ctx.font = '500 24px Inter, sans-serif'
+  ctx.fillStyle = '#11271f'; ctx.font = '500 24px Inter, sans-serif'
   ctx.fillText('AUTHENTIC · SMALL BATCH · SINCE 1962', cx, H * 0.78)
   return canvas
 }

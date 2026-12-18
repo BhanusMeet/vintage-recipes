@@ -43,12 +43,12 @@ export default function HeroStage({ featured, idx, setIdx, back, setBack }) {
         <div className="arch-top absolute inset-0 translate-x-4 translate-y-4 bg-maroon/90" aria-hidden="true" />
         <div className="arch-top absolute inset-0 translate-x-2 translate-y-2 border border-gold-soft" aria-hidden="true" />
         {/* the arch window */}
-        <div className="arch-top relative aspect-[4/4.9] overflow-hidden border border-gold-soft bg-sand p-2 shadow-[0_30px_50px_-24px_rgba(44,26,18,.6)]">
+        <div className="arch-top relative aspect-[4/4.9] overflow-hidden border border-gold-soft bg-sand p-2 shadow-[0_30px_50px_-24px_rgba(17,39,31,.6)]">
           <div className="arch-top relative h-full w-full overflow-hidden border border-gold/50 bg-[radial-gradient(ellipse_at_50%_35%,#FFF6DE,#EBDDBB_70%,#E2CFA3)]">
             <AnimatePresence mode="popLayout" initial={false}>
               <motion.img key={p.id + (back ? 'b' : 'f')} src={src} alt={`${p.name} ${back ? 'back' : 'front'} packaging`}
                 initial={{ opacity: 0, scale: 1.08 }} animate={{ opacity: 1, scale: 1 }} exit={{ opacity: 0 }} transition={{ duration: 0.8, ease: [0.22, 1, 0.36, 1] }}
-                style={{ x: tx, y: ty }} className="absolute inset-0 h-full w-full object-contain px-1 pb-6 pt-8 scale-110 drop-shadow-[0_26px_22px_rgba(44,26,18,.38)]" />
+                style={{ x: tx, y: ty }} className="absolute inset-0 h-full w-full object-contain px-1 pb-6 pt-8 scale-110 drop-shadow-[0_26px_22px_rgba(17,39,31,.38)]" />
             </AnimatePresence>
             
           </div>

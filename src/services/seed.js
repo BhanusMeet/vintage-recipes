@@ -26,13 +26,13 @@ export const seed = {
     ],
     link: '#shop',
     linkText: 'Shop now',
-    bgColor: '#8B261D',
+    bgColor: '#0f5742',
     textColor: '#F4ECD8',
   },
   slides: [
-    { id: 's1', title: 'New Look, Same Heritage Taste', subtitle: 'Recipes handed down since 1962 — now in packaging worthy of the pantry.', ctaText: 'Shop the Range', ctaLink: '#shop', image: scene('#8B261D', '#B8860B', 'pickle', 'Est. 1962') },
-    { id: 's2', title: 'Authentic Pickles, Slow-Aged', subtitle: 'Chhunda, Hing Kairi, Achari Mirchi and more — cured the traditional way and packed in glass.', ctaText: 'Explore Pickles', ctaLink: '#categories', image: scene('#5a1f0c', '#9a3412', 'mango', 'Authentic Achaar') },
-    { id: 's3', title: 'Crisp Chips, Heirloom Crunch', subtitle: 'Classic Crunch, Waffle Cut and Bubble Bands — fried in small batches for the perfect chai-time bite.', ctaText: 'Discover Chips', ctaLink: '#categories', image: scene('#78350f', '#B8860B', 'snack', 'Chai time') },
+    { id: 's1', title: 'New Look, Same Heritage Taste', subtitle: 'Recipes handed down since 1962 — now in packaging worthy of the pantry.', ctaText: 'Shop the Range', ctaLink: '#shop', image: scene('#0f5742', '#b9823a', 'pickle', 'Est. 1962') },
+    { id: 's2', title: 'Authentic Pickles, Slow-Aged', subtitle: 'Chhunda, Hing Kairi, Achari Mirchi and more — cured the traditional way and packed in glass.', ctaText: 'Explore Pickles', ctaLink: '#categories', image: scene('#0a3d2e', '#9a3412', 'mango', 'Authentic Achaar') },
+    { id: 's3', title: 'Crisp Chips, Heirloom Crunch', subtitle: 'Classic Crunch, Waffle Cut and Bubble Bands — fried in small batches for the perfect chai-time bite.', ctaText: 'Discover Chips', ctaLink: '#categories', image: scene('#78350f', '#b9823a', 'snack', 'Chai time') },
   ],
   categories: [
     { id: 'c-pickles', name: 'Authentic Pickles', tagline: 'Sun-cured & slow-aged', image: '/covers/cat-pickles.jpg' },
@@ -79,10 +79,10 @@ export const seed = {
     },
   ],
   reels: [
-    { id: 'r1', title: 'Chhunda jar unboxing ✨', videoUrl: '', thumbnail: scene('#8B261D', '#c2410c', 'pickle', 'Unboxing', '720x1280'), instagramUrl: 'https://instagram.com/' },
-    { id: 'r2', title: 'The Waffle Cut crunch test', videoUrl: '', thumbnail: scene('#713f12', '#B8860B', 'snack', 'Crunch', '720x1280'), instagramUrl: 'https://instagram.com/' },
+    { id: 'r1', title: 'Chhunda jar unboxing ✨', videoUrl: '', thumbnail: scene('#0f5742', '#c2410c', 'pickle', 'Unboxing', '720x1280'), instagramUrl: 'https://instagram.com/' },
+    { id: 'r2', title: 'The Waffle Cut crunch test', videoUrl: '', thumbnail: scene('#713f12', '#b9823a', 'snack', 'Crunch', '720x1280'), instagramUrl: 'https://instagram.com/' },
     { id: 'r3', title: 'Bubble Bands, bowl ready', videoUrl: '', thumbnail: '/covers/reel-bubble.jpg', instagramUrl: 'https://instagram.com/' },
-    { id: 'r4', title: 'Achari Mirchi, the tadka way', videoUrl: '', thumbnail: scene('#3A4D39', '#5f7a5c', 'masala', 'Tadka', '720x1280'), instagramUrl: 'https://instagram.com/' },
+    { id: 'r4', title: 'Achari Mirchi, the tadka way', videoUrl: '', thumbnail: scene('#1f7a55', '#5f7a5c', 'masala', 'Tadka', '720x1280'), instagramUrl: 'https://instagram.com/' },
   ],
   settings: {
     brandName: 'Vintage Recipes',

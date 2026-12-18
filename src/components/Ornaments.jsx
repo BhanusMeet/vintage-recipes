@@ -1,5 +1,5 @@
 // Old-India ornament kit: mandala, filigree divider, heritage seal, stamps, spice line-art watermarks.
-const BRASS = '#B8860B', HALDI = '#C59B27', SINDOOR = '#8B261D'
+const BRASS = '#b9823a', HALDI = '#dda862', SINDOOR = '#0f5742'
 
 const petals = (n, r1, r2, w) => Array.from({ length: n }, (_, i) => (
   <path key={i} transform={`rotate(${(360 / n) * i} 200 200)`} d={`M200 ${200 - r1} C${200 + w} ${200 - (r1 + r2) / 2} ${200 + w} ${200 - r2 + 10} 200 ${200 - r2} C${200 - w} ${200 - r2 + 10} ${200 - w} ${200 - (r1 + r2) / 2} 200 ${200 - r1}Z`} />

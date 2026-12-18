@@ -12,7 +12,7 @@ function Reel({ r, onOpen }) {
   const stop = () => { if (v.current) { v.current.pause(); v.current.currentTime = 0 } setPlaying(false) }
   return (
     <button onMouseEnter={play} onMouseLeave={stop} onFocus={play} onBlur={stop} onClick={() => onOpen(r)} aria-label={`Play reel: ${r.title}`}
-      className="group relative block aspect-[9/16] w-full overflow-hidden border border-gold-soft bg-charcoal p-1.5 text-left shadow-[0_12px_24px_-14px_rgba(44,26,18,.6)]">
+      className="group relative block aspect-[9/16] w-full overflow-hidden border border-gold-soft bg-charcoal p-1.5 text-left shadow-[0_12px_24px_-14px_rgba(17,39,31,.6)]">
       <img src={resolveImg(r.thumbnail)} alt="" loading="lazy" className={`sepia-warm absolute inset-1.5 h-[calc(100%-12px)] w-[calc(100%-12px)] object-cover transition duration-500 group-hover:scale-105 ${playing ? 'opacity-0' : ''}`} />
       {r.videoUrl && <video ref={v} src={r.videoUrl} muted loop playsInline preload="none" poster={r.thumbnail?.startsWith('art:') ? undefined : r.thumbnail} className="absolute inset-1.5 h-[calc(100%-12px)] w-[calc(100%-12px)] object-cover" />}
       <div className="absolute inset-0 bg-gradient-to-t from-black/75 via-transparent to-black/20" />

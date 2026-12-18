@@ -15,13 +15,13 @@ export function Actions({ p, settings, full }) {
     <div className={`flex gap-2 ${full ? 'flex-col sm:flex-row' : 'flex-col'}`}>
       {amazon && (
         <a href={sold ? undefined : amazon} target="_blank" rel="noopener noreferrer" aria-disabled={sold}
-          onClick={(e) => sold && e.preventDefault()} className={`btn btn-primary flex-1 !px-3 !py-2.5 !text-[10px] ${sold ? 'pointer-events-none opacity-45' : ''}`}>
+          onClick={(e) => sold && e.preventDefault()} className={`btn btn-gold flex-1 !px-3 !py-2.5 !text-[10px] ${sold ? 'pointer-events-none opacity-45' : ''}`}>
           <CartIcon size={15} /> Buy from Amazon
         </a>
       )}
       <a href={sold ? undefined : whatsappLink(p, settings)} target="_blank" rel="noopener noreferrer" aria-disabled={sold}
         onClick={(e) => sold && e.preventDefault()} className={`btn flex-1 !px-3 !py-2.5 !text-[10px] bg-sage text-cream hover:brightness-110 ${sold ? 'pointer-events-none opacity-45' : ''}`}
-        style={{ boxShadow: 'inset 0 0 0 2px #3A4D39, inset 0 0 0 3px #C59B27, 0 3px 0 #202e1f' }}>
+        style={{ boxShadow: 'inset 0 0 0 2px #1f7a55, inset 0 0 0 3px #dda862, 0 3px 0 #124a33' }}>
         <WhatsAppIcon size={15} /> Order on WhatsApp
       </a>
     </div>
@@ -33,15 +33,15 @@ function Card({ p, settings, onOpen, i }) {
   const [hover, setHover] = useState(false)
   return (
     <Reveal delay={(i % 4) * 0.07}>
-      <article className="frame paper-card relative flex h-full flex-col p-3 transition duration-300 hover:-translate-y-1 hover:shadow-[0_18px_30px_-16px_rgba(44,26,18,.55)]">
+      <article className="frame paper-card relative flex h-full flex-col p-3 transition duration-300 hover:-translate-y-1 hover:shadow-[0_18px_30px_-16px_rgba(17,39,31,.55)]">
         <header className="relative z-[3] mb-2.5 flex items-center justify-between border-b border-gold-soft/60 pb-2 font-label text-[9px] uppercase tracking-[0.22em] text-maroon">
           <span>Est. Recipe No. {pad(i + 1)}</span><span className="text-gold">✦</span><span>{p.weight || 'Pouch'}</span>
         </header>
         <button onClick={() => onOpen(p)} onMouseEnter={() => setHover(true)} onMouseLeave={() => setHover(false)} onFocus={() => setHover(true)} onBlur={() => setHover(false)}
           className="relative z-[3] block aspect-[4/5] overflow-hidden border border-gold-soft/70 bg-[radial-gradient(ellipse_at_50%_40%,#FBF5E6,#E8DBBC)] p-1" aria-label={`Quick view ${p.name}`}>
           <span className="relative block h-full w-full overflow-hidden border border-gold/40">
-            <img src={resolveImg(p.frontImage)} alt={`${p.name} front`} loading="lazy" className={`absolute inset-0 h-full w-full object-contain p-2 drop-shadow-[0_14px_14px_rgba(44,26,18,.35)] transition-all duration-500 ${hover && p.backImage ? 'opacity-0 scale-105' : 'opacity-100'}`} />
-            {p.backImage && <img src={resolveImg(p.backImage)} alt={`${p.name} alternate view`} loading="lazy" className={`absolute inset-0 h-full w-full object-contain p-2 drop-shadow-[0_14px_14px_rgba(44,26,18,.35)] transition-all duration-500 ${hover ? 'opacity-100' : 'opacity-0 scale-95'}`} />}
+            <img src={resolveImg(p.frontImage)} alt={`${p.name} front`} loading="lazy" className={`absolute inset-0 h-full w-full object-contain p-2 drop-shadow-[0_14px_14px_rgba(17,39,31,.35)] transition-all duration-500 ${hover && p.backImage ? 'opacity-0 scale-105' : 'opacity-100'}`} />
+            {p.backImage && <img src={resolveImg(p.backImage)} alt={`${p.name} alternate view`} loading="lazy" className={`absolute inset-0 h-full w-full object-contain p-2 drop-shadow-[0_14px_14px_rgba(17,39,31,.35)] transition-all duration-500 ${hover ? 'opacity-100' : 'opacity-0 scale-95'}`} />}
             <span className="absolute inset-x-0 bottom-0 translate-y-full bg-charcoal/85 py-2 text-center font-label text-[10px] tracking-[0.25em] text-cream transition-transform group-hover:translate-y-0 [article:hover_&]:translate-y-0">QUICK VIEW</span>
           </span>
           {p.badge && <Stamp tone={/new/i.test(p.badge) ? 'green' : 'red'} className="absolute left-2 top-3 z-[4]">{p.badge}</Stamp>}
@@ -73,7 +73,7 @@ export function QuickView({ p, onClose }) {
       {p && (
         <div className="grid md:grid-cols-2">
           <div className="bg-sand p-5">
-            <div className="frame relative aspect-[4/5] overflow-hidden bg-[radial-gradient(ellipse_at_50%_40%,#FBF5E6,#E8DBBC)] p-2"><AnimatePresence mode="wait"><motion.img key={side} initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} transition={{ duration: 0.2 }} src={resolveImg(side === 'front' ? p.frontImage : p.backImage || p.frontImage)} alt={`${p.name} ${side}`} className="h-full w-full object-contain p-3 drop-shadow-[0_18px_16px_rgba(44,26,18,.35)]" /></AnimatePresence></div>
+            <div className="frame relative aspect-[4/5] overflow-hidden bg-[radial-gradient(ellipse_at_50%_40%,#FBF5E6,#E8DBBC)] p-2"><AnimatePresence mode="wait"><motion.img key={side} initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} transition={{ duration: 0.2 }} src={resolveImg(side === 'front' ? p.frontImage : p.backImage || p.frontImage)} alt={`${p.name} ${side}`} className="h-full w-full object-contain p-3 drop-shadow-[0_18px_16px_rgba(17,39,31,.35)]" /></AnimatePresence></div>
             <div className="mt-3 flex justify-center gap-2">
               {[['front', 'Pack'], ['back', 'Serving']].map(([s, l]) => <button key={s} onClick={() => setSide(s)} className={`border border-gold-soft px-4 py-1.5 font-label text-[10px] uppercase tracking-[0.2em] ${side === s ? 'bg-charcoal text-cream' : 'bg-cream'}`}>{l}</button>)}
             </div>

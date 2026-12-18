@@ -3,6 +3,7 @@ import { NavLink, Routes, Route, Link, Navigate } from 'react-router-dom'
 import { useAuth, auth, DEMO_CREDENTIALS, useData, saveObject, resetAll, list } from '../services/dataService'
 import { CrudManager, Field, Toggle, PageHead, Toast, Thumb, Confirm } from '../components/admin/kit'
 import { ExternalIcon } from '../components/Icons'
+import Logo from '../components/Logo'
 import { inr } from '../services/dataService'
 
 function Login() {
@@ -14,7 +15,7 @@ function Login() {
   return (
     <div className="grid min-h-screen place-items-center bg-gradient-to-br from-maroon-dark via-maroon to-gold p-5">
       <form onSubmit={go} className="w-full max-w-md rounded-3xl bg-cream p-8 shadow-2xl">
-        <p className="font-serif text-2xl font-bold tracking-[0.16em] text-maroon">VINTAGE RECIPES</p>
+        <Logo tone="green" className="h-14" />
         <h1 className="mt-5 text-4xl font-semibold">Admin sign in</h1>
         <div className="mt-6 space-y-4">
           <Field label="Email"><input className="adm-input" type="email" autoComplete="username" value={email} onChange={(e) => setEmail(e.target.value)} required /></Field>
@@ -174,7 +175,7 @@ export default function Admin() {
   return (
     <div className="min-h-screen bg-[#f4f0e8] lg:flex">
       <aside className={`${menu ? 'block' : 'hidden'} fixed inset-y-0 left-0 z-40 w-64 shrink-0 bg-charcoal p-5 text-cream lg:sticky lg:top-0 lg:block lg:h-screen`}>
-        <p className="font-serif text-xl font-bold tracking-[0.14em] text-gold-soft">VINTAGE RECIPES</p>
+        <Logo tone="peach" className="h-10" />
         <p className="mb-6 text-[11px] uppercase tracking-widest text-cream/40">Admin panel</p>
         <nav className="space-y-1">
           {NAV.map(([to, l]) => <NavLink key={to} to={`/admin/${to}`} end onClick={() => setMenu(false)} className={({ isActive }) => `block rounded-lg px-3 py-2 text-sm transition ${isActive ? 'bg-maroon text-cream' : 'text-cream/70 hover:bg-white/10'}`}>{l}</NavLink>)}

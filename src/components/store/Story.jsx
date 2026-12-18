@@ -9,7 +9,7 @@ export default function Story() {
   const products = useData('products')
   const [pos, setPos] = useState(50)
   const first = products[0]
-  const after = resolveImg(first?.frontImage || 'art:pack|pickle|#7C2D12|Mango Pickle|400g|front')
+  const after = resolveImg(first?.frontImage || 'art:pack|pickle|#0f5742|Mango Pickle|400g|front')
   const before = resolveImg(`art:pack|pickle|#000|${first?.name || 'Chhunda'}|${first?.weight || '200g'}|old`)
   return (
     <section id="story" className="relative scroll-mt-20 overflow-clip bg-charcoal py-24 text-cream jaali-gold">

@@ -54,7 +54,7 @@ export default function Hero() {
     const cat = cats.find((c) => c.id === cur.category)
     s = { id: cur.id, title, subtitle: cur.description, eyebrow: `${cat?.name || 'Heirloom'} · Recipe No. ${String(idx + 1).padStart(2, '0')}`, note: NOTES[cur.category] || 'Small batch, made with patience.', meta: [priceTag(cur.price), cur.weight].filter(Boolean).join('  ·  '), cur }
   }
-  const fallback = <img src={resolveImg('art:pack|pickle|#7C2D12|Mango Pickle|400g|front')} alt="Vintage Recipes mango pickle pouch" className="mx-auto h-full max-h-[460px] object-contain drop-shadow-2xl" />
+  const fallback = <img src={resolveImg('art:pack|pickle|#0f5742|Mango Pickle|400g|front')} alt="Vintage Recipes mango pickle pouch" className="mx-auto h-full max-h-[460px] object-contain drop-shadow-2xl" />
   return (
     <section id="top" className="relative overflow-clip parchment grain" onMouseEnter={() => setPaused(true)} onMouseLeave={() => setPaused(false)}>
       {!product && (

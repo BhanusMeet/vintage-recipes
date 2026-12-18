@@ -5,8 +5,8 @@ import * as THREE from 'three'
 import { drawJarLabel } from '../../lib/art'
 
 const VARIANTS = [
-  { key: 'mango', title: 'Mango Pickle', sub: 'Aam ka Achaar', emoji: '🥭', accent: '#8B261D', fill: '#a8561a', tint: '#d98b2b' },
-  { key: 'lemon', title: 'Lemon Pickle', sub: 'Nimbu Achaar', emoji: '🍋', accent: '#3A4D39', fill: '#c4a02a', tint: '#e6c64a' },
+  { key: 'mango', title: 'Mango Pickle', sub: 'Aam ka Achaar', emoji: '🥭', accent: '#0f5742', fill: '#a8561a', tint: '#d98b2b' },
+  { key: 'lemon', title: 'Lemon Pickle', sub: 'Nimbu Achaar', emoji: '🍋', accent: '#1f7a55', fill: '#c4a02a', tint: '#e6c64a' },
   { key: 'garlic', title: 'Garlic Pickle', sub: 'Lehsun Achaar', emoji: '🧄', accent: '#6b1d0e', fill: '#7a3b1e', tint: '#b8642f' },
 ]
 
@@ -51,13 +51,13 @@ function Jar({ variant }) {
       <mesh position={[0, 0.88, 0]}><cylinderGeometry args={[1.014, 1.014, 1.1, 64, 1, true, -arc / 2, arc]} /><meshStandardMaterial map={front} roughness={0.85} /></mesh>
       <mesh position={[0, 0.88, 0]} rotation={[0, Math.PI, 0]}><cylinderGeometry args={[1.014, 1.014, 1.1, 64, 1, true, -arc / 2, arc]} /><meshStandardMaterial map={back} roughness={0.85} /></mesh>
       {/* brass collar + embossed lid */}
-      <mesh position={[0, 2.0, 0]} rotation={[Math.PI / 2, 0, 0]}><torusGeometry args={[0.7, 0.06, 16, 96]} /><meshStandardMaterial color="#b8860b" metalness={1} roughness={0.25} /></mesh>
-      <mesh position={[0, 2.3, 0]}><cylinderGeometry args={[0.78, 0.8, 0.46, 72]} /><meshStandardMaterial color="#c59b27" metalness={1} roughness={0.3} /></mesh>
+      <mesh position={[0, 2.0, 0]} rotation={[Math.PI / 2, 0, 0]}><torusGeometry args={[0.7, 0.06, 16, 96]} /><meshStandardMaterial color="#b9823a" metalness={1} roughness={0.25} /></mesh>
+      <mesh position={[0, 2.3, 0]}><cylinderGeometry args={[0.78, 0.8, 0.46, 72]} /><meshStandardMaterial color="#dda862" metalness={1} roughness={0.3} /></mesh>
       {[0.1, 0.23, 0.36].map((o) => (
-        <mesh key={o} position={[0, 2.08 + o, 0]} rotation={[Math.PI / 2, 0, 0]}><torusGeometry args={[0.795, 0.014, 8, 96]} /><meshStandardMaterial color="#7a5508" metalness={1} roughness={0.4} /></mesh>
+        <mesh key={o} position={[0, 2.08 + o, 0]} rotation={[Math.PI / 2, 0, 0]}><torusGeometry args={[0.795, 0.014, 8, 96]} /><meshStandardMaterial color="#7a4f1a" metalness={1} roughness={0.4} /></mesh>
       ))}
       <mesh position={[0, 2.55, 0]}><cylinderGeometry args={[0.7, 0.78, 0.07, 72]} /><meshStandardMaterial color="#d6ab3a" metalness={1} roughness={0.2} /></mesh>
-      <mesh position={[0, 2.66, 0]}><sphereGeometry args={[0.12, 24, 16]} /><meshStandardMaterial color="#c59b27" metalness={1} roughness={0.22} /></mesh>
+      <mesh position={[0, 2.66, 0]}><sphereGeometry args={[0.12, 24, 16]} /><meshStandardMaterial color="#dda862" metalness={1} roughness={0.22} /></mesh>
     </group>
   )
 }
@@ -95,7 +95,7 @@ function Spices() {
         {it.t === 'star' && <Star />}
         {it.t === 'cinn' && <mesh><cylinderGeometry args={[0.06, 0.06, 0.8, 16]} /><meshStandardMaterial color="#9a5b2e" roughness={0.8} /></mesh>}
         {it.t === 'cardamom' && <mesh scale={[1, 1.5, 1]}><sphereGeometry args={[0.1, 16, 16]} /><meshStandardMaterial color="#84a057" roughness={0.6} /></mesh>}
-        {it.t === 'pepper' && <mesh><sphereGeometry args={[0.055, 12, 12]} /><meshStandardMaterial color="#1c1917" roughness={0.5} /></mesh>}
+        {it.t === 'pepper' && <mesh><sphereGeometry args={[0.055, 12, 12]} /><meshStandardMaterial color="#11271f" roughness={0.5} /></mesh>}
       </group>
     </Float>
   ))
@@ -120,7 +120,7 @@ function Scene({ variant, autoRotate }) {
         </Float>
         <Spices />
       </Suspense>
-      <ContactShadows position={[0, -1.7, 0]} opacity={0.45} scale={8} blur={2.6} far={3.5} color="#2C1A12" />
+      <ContactShadows position={[0, -1.7, 0]} opacity={0.45} scale={8} blur={2.6} far={3.5} color="#11271f" />
       <OrbitControls enableZoom={false} enablePan={false} autoRotate={autoRotate} autoRotateSpeed={1.4}
         minPolarAngle={Math.PI / 3} maxPolarAngle={Math.PI / 1.8} enableDamping />
     </>

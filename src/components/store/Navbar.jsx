@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react'
 import { Link } from 'react-router-dom'
 import { motion, AnimatePresence } from 'framer-motion'
+import Logo from '../Logo'
 import { SearchIcon, UserIcon, MenuIcon, XIcon } from '../Icons'
 
 const LINKS = [['Shop', '#shop'], ['Categories', '#categories'], ['Recipes', '#recipes'], ['Our Story', '#story'], ['Reels', '#reels']]
@@ -16,7 +17,7 @@ export default function Navbar({ onSearch }) {
   return (
     <header className={`sticky top-0 z-50 transition-all duration-300 ${scrolled ? 'bg-cream/90 backdrop-blur-xl' : 'bg-cream/70 backdrop-blur-md'}`}>
       <nav className="mx-auto flex h-[68px] max-w-7xl items-center justify-between px-5 md:px-8" aria-label="Main">
-        <a href="#top" className="flex flex-col items-center leading-none text-maroon"><span className="whitespace-nowrap font-label text-[1rem] font-bold tracking-[0.2em] sm:text-[1.2rem]">VINTAGE RECIPES</span><span className="mt-1 font-hand text-sm tracking-wide text-gold">~ est. 1962 · hand-made ~</span></a>
+        <a href="#top" aria-label="Vintage Recipes — home" className="block"><Logo tone="green" className="h-10 sm:h-12" /></a>
         <ul className="hidden items-center gap-8 md:flex">
           {LINKS.map(([l, h]) => (
             <li key={h}><a href={h} className="group relative font-label text-[11px] font-semibold uppercase tracking-[0.2em] text-charcoal/80 hover:text-maroon">{l}<span className="absolute -bottom-1 left-0 h-px w-0 bg-maroon transition-all group-hover:w-full" /></a></li>

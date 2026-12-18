@@ -1,4 +1,5 @@
 import { useState } from 'react'
+import Logo from '../Logo'
 import { useData } from '../../services/dataService'
 import { md } from '../../lib/markdown'
 import { Modal } from '../ui'
@@ -21,13 +22,13 @@ export default function Footer() {
       <div className="border-strip" aria-hidden="true" />
       <div className="mx-auto max-w-7xl px-5 py-14 md:px-8"><div className="frame frame-dark relative grid gap-12 p-8 md:grid-cols-[1.4fr_1fr_1fr] md:p-12">
         <div>
-          <p className="font-label text-2xl font-bold tracking-[0.2em] text-gold-soft">{(s.brandName || 'Vintage Recipes').toUpperCase()}</p>
+          <Logo tone="peach" className="h-16 sm:h-20" />
           <p className="font-deva mt-1 text-xl text-gold-soft">स्वाद वही, अंदाज़ नया</p>
           <p className="mt-3 max-w-md leading-relaxed text-gold-soft/75">{s.footerDescription}</p>
           <form onSubmit={submit} className="mt-7 flex max-w-md gap-2">
             <label className="sr-only" htmlFor="nl">Email address</label>
             <input id="nl" type="email" required value={email} onChange={(e) => { setEmail(e.target.value); setDone(false) }} placeholder="Your email for recipes & offers" className="min-w-0 flex-1 border border-gold-soft/70 bg-transparent px-5 py-3 text-sm text-cream placeholder:text-gold-soft/50 placeholder:italic outline-none focus:border-gold-soft" />
-            <button className="btn bg-gold-soft text-charcoal hover:bg-cream" style={{ boxShadow: 'inset 0 0 0 2px #C59B27, inset 0 0 0 3px #2C1A12, 0 3px 0 #7a5508' }}>Subscribe</button>
+            <button className="btn bg-gold-soft text-charcoal hover:bg-cream" style={{ boxShadow: 'inset 0 0 0 2px #dda862, inset 0 0 0 3px #11271f, 0 3px 0 #7a4f1a' }}>Subscribe</button>
           </form>
           {done && <p role="status" className="mt-3 text-sm text-gold-soft">Thank you — you’re on the list ✦</p>}
         </div>
