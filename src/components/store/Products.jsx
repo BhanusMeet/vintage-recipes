@@ -13,13 +13,13 @@ export function Actions({ p, settings, full }) {
   return (
     <div className={`flex gap-2 ${full ? 'flex-col sm:flex-row' : 'flex-col'}`}>
       <a href={sold ? undefined : whatsappLink(p, settings)} target="_blank" rel="noopener noreferrer" aria-disabled={sold}
-        onClick={(e) => sold && e.preventDefault()} className={`btn btn-primary flex-1 !px-3 !py-3 !text-[10px] ${sold ? 'pointer-events-none opacity-40' : ''}`}>
-        <WhatsAppIcon size={14} /> Order on WhatsApp
+        onClick={(e) => sold && e.preventDefault()} className={`btn btn-primary flex-1 !px-1 !py-2.5 !text-[9px] !gap-1.5 !tracking-[0.1em] sm:!px-3 sm:!py-3 sm:!text-[10px] sm:!gap-2 sm:!tracking-[0.18em] ${sold ? 'pointer-events-none opacity-40' : ''}`}>
+        <WhatsAppIcon size={14} /> {full ? 'Order on WhatsApp' : <><span className="sm:hidden">WhatsApp</span><span className="hidden sm:inline">Order on WhatsApp</span></>}
       </a>
       {amazon && (
         <a href={sold ? undefined : amazon} target="_blank" rel="noopener noreferrer" aria-disabled={sold}
-          onClick={(e) => sold && e.preventDefault()} className={`btn btn-gold flex-1 !px-3 !py-3 !text-[10px] ${sold ? 'pointer-events-none opacity-40' : ''}`}>
-          <CartIcon size={14} /> Buy from Amazon
+          onClick={(e) => sold && e.preventDefault()} className={`btn btn-gold flex-1 !px-1 !py-2.5 !text-[9px] !gap-1.5 !tracking-[0.1em] sm:!px-3 sm:!py-3 sm:!text-[10px] sm:!gap-2 sm:!tracking-[0.18em] ${sold ? 'pointer-events-none opacity-40' : ''}`}>
+          <CartIcon size={14} /> {full ? 'Buy from Amazon' : <><span className="sm:hidden">Amazon</span><span className="hidden sm:inline">Buy from Amazon</span></>}
         </a>
       )}
     </div>
@@ -33,15 +33,15 @@ function Card({ p, settings, onOpen, i }) {
       <article className="group flex h-full flex-col border border-charcoal/10 bg-[#faf8f1] transition duration-500 hover:border-charcoal/30 hover:shadow-[0_26px_40px_-30px_rgba(22,32,27,.5)]">
         <button onClick={() => onOpen(p)} onMouseEnter={() => setHover(true)} onMouseLeave={() => setHover(false)} onFocus={() => setHover(true)} onBlur={() => setHover(false)}
           className="relative block aspect-[4/5] overflow-hidden bg-[radial-gradient(ellipse_at_50%_35%,#f7f3e8,#e5deca)]" aria-label={`Quick view ${p.name}`}>
-          <img src={resolveImg(p.frontImage)} alt={`${p.name} front`} loading="lazy" className={`absolute inset-0 h-full w-full object-contain p-5 drop-shadow-[0_18px_16px_rgba(22,32,27,.28)] transition-all duration-700 ${hover && p.backImage ? 'scale-95 opacity-0' : 'opacity-100'}`} />
-          {p.backImage && <img src={resolveImg(p.backImage)} alt={`${p.name} serving view`} loading="lazy" className={`absolute inset-0 h-full w-full object-contain p-5 drop-shadow-[0_18px_16px_rgba(22,32,27,.28)] transition-all duration-700 ${hover ? 'opacity-100' : 'scale-105 opacity-0'}`} />}
-          {p.badge && <span className="absolute left-3 top-3 border border-charcoal/20 bg-cream/90 px-2.5 py-1 font-label text-[10px] font-medium uppercase tracking-[0.16em] text-charcoal">{p.badge}</span>}
-          {!p.inStock && <span className="absolute right-3 top-3 bg-charcoal px-2.5 py-1 font-label text-[10px] font-medium uppercase tracking-[0.16em] text-cream">Sold out</span>}
+          <img src={resolveImg(p.frontImage)} alt={`${p.name} front`} loading="lazy" className={`absolute inset-0 h-full w-full object-contain p-2 sm:p-5 drop-shadow-[0_18px_16px_rgba(22,32,27,.28)] transition-all duration-700 ${hover && p.backImage ? 'scale-95 opacity-0' : 'opacity-100'}`} />
+          {p.backImage && <img src={resolveImg(p.backImage)} alt={`${p.name} serving view`} loading="lazy" className={`absolute inset-0 h-full w-full object-contain p-2 sm:p-5 drop-shadow-[0_18px_16px_rgba(22,32,27,.28)] transition-all duration-700 ${hover ? 'opacity-100' : 'scale-105 opacity-0'}`} />}
+          {p.badge && <span className="absolute left-1.5 top-1.5 border border-charcoal/20 bg-cream/90 px-1.5 py-0.5 font-label text-[8px] font-medium uppercase tracking-[0.1em] text-charcoal sm:left-3 sm:top-3 sm:px-2.5 sm:py-1 sm:text-[10px] sm:tracking-[0.16em]">{p.badge}</span>}
+          {!p.inStock && <span className="absolute bottom-1.5 right-1.5 bg-charcoal px-1.5 py-0.5 font-label text-[8px] sm:bottom-auto sm:right-3 sm:top-3 sm:px-2.5 sm:py-1 sm:text-[10px] font-medium uppercase tracking-[0.16em] text-cream">Sold out</span>}
         </button>
-        <div className="flex flex-1 flex-col p-5">
-          <p className="font-label text-[10px] uppercase tracking-[0.22em] text-charcoal/50">No. {pad(i + 1)}{p.weight ? ` · ${p.weight}` : ''}</p>
-          <h3 className="mt-2 text-[1.75rem] font-medium leading-[1.08]">{p.name}</h3>
-          <p className="mb-5 mt-2 font-label text-lg font-medium tracking-wide text-charcoal">{priceTag(p.price)}</p>
+        <div className="flex flex-1 flex-col p-2.5 sm:p-5">
+          <p className="font-label text-[9px] uppercase tracking-[0.14em] text-charcoal/50 sm:text-[10px] sm:tracking-[0.22em]">No. {pad(i + 1)}{p.weight ? ` · ${p.weight}` : ''}</p>
+          <h3 className="mt-1 text-[1.15rem] font-medium leading-[1.1] sm:mt-2 sm:text-[1.75rem] sm:leading-[1.08]">{p.name}</h3>
+          <p className="mb-3 mt-1 font-label text-sm font-medium tracking-wide text-charcoal sm:mb-5 sm:mt-2 sm:text-lg">{priceTag(p.price)}</p>
           <div className="mt-auto"><Actions p={p} settings={settings} /></div>
         </div>
       </article>
@@ -94,7 +94,7 @@ export default function Products({ category, setCategory, query, setQuery, onOpe
   }, [products, category, query])
   return (
     <section id="shop" className="relative scroll-mt-20 overflow-clip bg-sand/60 py-28">
-      <div className="relative mx-auto max-w-7xl px-5 md:px-10">
+      <div className="relative mx-auto max-w-7xl px-3 sm:px-5 md:px-10">
         <SectionHead eyebrow="The shelf" title="The full *range*" intro="Fresh batches, new packaging. Order through Amazon or message us directly on WhatsApp." />
         <div className="mb-10 flex flex-col items-stretch gap-4 lg:flex-row lg:items-center lg:justify-between">
           <div className="no-scrollbar -mx-5 flex gap-2 overflow-x-auto px-5 lg:mx-0 lg:px-0" role="tablist" aria-label="Filter by category">
@@ -110,7 +110,7 @@ export default function Products({ category, setCategory, query, setQuery, onOpe
           </label>
         </div>
         {list.length ? (
-          <div className="grid grid-cols-1 gap-x-6 gap-y-10 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
+          <div className="grid grid-cols-2 gap-x-2.5 gap-y-4 sm:gap-x-6 sm:gap-y-10 lg:grid-cols-3 xl:grid-cols-4">
             {list.map((p, i) => <Card key={p.id} p={p} i={i} settings={settings} onOpen={onOpen} />)}
           </div>
         ) : (
